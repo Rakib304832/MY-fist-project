@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Circular Design</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#050816;
+    overflow:hidden;
+    perspective:1000px;
+}
+
+/* Glowing background */
+body::before{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    border-radius:50%;
+    background:radial-gradient(circle,#00e5ff44,transparent 70%);
+    filter:blur(60px);
+}
+
+/* 3D Scene */
+.scene{
+    position:relative;
+    width:300px;
+    height:300px;
+    transform-style:preserve-3d;
+    animation:rotateScene 10s linear infinite;
+}
+
+@keyframes rotateScene{
+    from{
+        transform:rotateX(60deg) rotateZ(0deg);
+    }
+    to{
+        transform:rotateX(60deg) rotateZ(360deg);
+    }
+}
+
+/* Ring */
+.ring{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    border:10px solid #00e5ff;
+    box-shadow:
+        0 0 20px #00e5ff,
+        0 0 40px #00e5ff,
+        inset 0 0 20px #00e5ff;
+}
+
+/* Second Ring */
+.ring2{
+    transform:rotateX(90deg);
+    border-color:#7b2cff;
+    box-shadow:
+        0 0 20px #7b2cff,
+        0 0 40px #7b2cff,
+        inset 0 0 20px #7b2cff;
+}
+
+/* Third Ring */
+.ring3{
+    transform:rotateY(90deg);
+    border-color:#ff2d75;
+    box-shadow:
+        0 0 20px #ff2d75,
+        0 0 40px #ff2d75,
+        inset 0 0 20px #ff2d75;
+}
+
+/* Center Sphere */
+.core{
+    position:absolute;
+    width:80px;
+    height:80px;
+    background:radial-gradient(circle at 30% 30%,#fff,#00e5ff,#001f3f);
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) translateZ(40px);
+    box-shadow:
+        0 0 30px #00e5ff,
+        0 0 80px #00e5ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+    <div class="ring"></div>
+    <div class="ring ring2"></div>
+    <div class="ring ring3"></div>
+    <div class="core"></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beautiful Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:linear-gradient(-45deg,#6a11cb,#2575fc,#ff416c,#ff4b2b);
+    background-size:400% 400%;
+    animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.15);
+    animation:float 12s infinite linear;
+}
+
+.circle:nth-child(1){
+    width:220px;
+    height:220px;
+    left:5%;
+    top:10%;
+}
+
+.circle:nth-child(2){
+    width:160px;
+    height:160px;
+    right:8%;
+    top:18%;
+    animation-duration:15s;
+}
+
+.circle:nth-child(3){
+    width:300px;
+    height:300px;
+    bottom:-80px;
+    left:35%;
+    animation-duration:18s;
+}
+
+@keyframes float{
+0%{transform:translateY(0) rotate(0deg);}
+50%{transform:translateY(-50px) rotate(180deg);}
+100%{transform:translateY(0) rotate(360deg);}
+}
+
+.card{
+    width:90%;
+    max-width:900px;
+    padding:70px;
+    text-align:center;
+    color:white;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:30px;
+    box-shadow:0 25px 50px rgba(0,0,0,.35);
+    animation:appear 1.5s ease;
+}
+
+@keyframes appear{
+from{
+opacity:0;
+transform:translateY(50px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:20px;
+    text-shadow:0 10px 20px rgba(0,0,0,.3);
+}
+
+p{
+    font-size:1.2rem;
+    line-height:1.8;
+    opacity:.95;
+}
+
+.buttons{
+    margin-top:40px;
+}
+
+.btn{
+    display:inline-block;
+    margin:10px;
+    padding:16px 40px;
+    text-decoration:none;
+    color:white;
+    border-radius:50px;
+    border:2px solid white;
+    transition:.4s;
+}
+
+.btn:hover{
+    background:white;
+    color:#2575fc;
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(255,255,255,.3);
+}
+
+footer{
+    position:absolute;
+    bottom:20px;
+    color:white;
+    opacity:.8;
+    font-size:14px;
+}
+
+@media(max-width:700px){
+
+.card{
+padding:40px 25px;
+}
+
+h1{
+font-size:2.5rem;
+}
+
+p{
+font-size:1rem;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="card">
+    <h1>✨ Dream Website</h1>
+
+    <p>
+        Beautiful. Modern. Elegant.
+        Crafted with pure HTML & CSS using
+        glassmorphism, animated gradients,
+        floating shapes, and smooth transitions.
+    </p>
+
+    <div class="buttons">
+        <a href="#" class="btn">Explore</a>
+        <a href="#" class="btn">Get Started</a>
+    </div>
+</div>
+
+<footer>
+Made with ❤️ using HTML & CSS
+</footer>
+      
+
+</body>
+</html>
